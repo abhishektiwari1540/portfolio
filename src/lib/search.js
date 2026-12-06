@@ -70,7 +70,13 @@ function buildSearchCorpus(blogs = []) {
       tags: exp.stack.split("·").map((s) => s.trim()),
       url: `${SITE_URL}/about`,
       path: "/about",
-      text: [exp.company, exp.role, exp.location, exp.stack, exp.bullets.join(" ")]
+      text: [
+        exp.company,
+        exp.role,
+        exp.location,
+        exp.stack,
+        exp.bullets.join(" "),
+      ]
         .join(" ")
         .toLowerCase(),
     });
@@ -106,7 +112,10 @@ function buildSearchCorpus(blogs = []) {
 
   for (const faq of FAQS) {
     docs.push({
-      id: `faq:${faq.question.slice(0, 24).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      id: `faq:${faq.question
+        .slice(0, 24)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")}`,
       type: "faq",
       title: faq.question,
       subtitle: "FAQ",

@@ -10,8 +10,14 @@ function Tag({ label }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "elastic.out(1, 0.5)" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "elastic.out(1, 0.5)" });
+    const xTo = gsap.quickTo(el, "x", {
+      duration: 0.5,
+      ease: "elastic.out(1, 0.5)",
+    });
+    const yTo = gsap.quickTo(el, "y", {
+      duration: 0.5,
+      ease: "elastic.out(1, 0.5)",
+    });
     const move = (e) => {
       const r = el.getBoundingClientRect();
       xTo((e.clientX - (r.left + r.width / 2)) * 0.6);
@@ -91,9 +97,18 @@ export function Work() {
       gsap.utils.toArray("[data-card]").forEach((card) => {
         const inner = card.querySelector("[data-parallax]");
         if (!inner) return;
-        const xTo = gsap.quickTo(inner, "xPercent", { duration: 0.8, ease: "power3.out" });
-        const yTo = gsap.quickTo(inner, "yPercent", { duration: 0.8, ease: "power3.out" });
-        const rot = gsap.quickTo(inner, "rotate", { duration: 0.8, ease: "power3.out" });
+        const xTo = gsap.quickTo(inner, "xPercent", {
+          duration: 0.8,
+          ease: "power3.out",
+        });
+        const yTo = gsap.quickTo(inner, "yPercent", {
+          duration: 0.8,
+          ease: "power3.out",
+        });
+        const rot = gsap.quickTo(inner, "rotate", {
+          duration: 0.8,
+          ease: "power3.out",
+        });
         card.addEventListener("pointermove", (e) => {
           const r = card.getBoundingClientRect();
           const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
@@ -119,14 +134,23 @@ export function Work() {
           <p className="font-mono-alt mb-4 md:mb-6 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             [{PROJECTS.length}] projects — 2023 to now
           </p>
-          <h1 ref={header} className="display text-[clamp(2.8rem,12vw,13rem)] leading-[0.9]">
+          <h1
+            ref={header}
+            className="display text-[clamp(2.8rem,12vw,13rem)] leading-[0.9]"
+          >
             Selected work
           </h1>
         </div>
       </section>
 
-      <section ref={section} className="relative py-8 md:py-0 md:h-screen md:overflow-hidden">
-        <div ref={track} className="flex flex-col md:flex-row md:h-full md:w-max items-center gap-12 md:gap-8 px-6 md:px-10">
+      <section
+        ref={section}
+        className="relative py-8 md:py-0 md:h-screen md:overflow-hidden"
+      >
+        <div
+          ref={track}
+          className="flex flex-col md:flex-row md:h-full md:w-max items-center gap-12 md:gap-8 px-6 md:px-10"
+        >
           {PROJECTS.map((p, i) => (
             <article
               key={p.name}

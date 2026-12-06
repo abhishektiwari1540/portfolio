@@ -19,7 +19,11 @@ export function Footer({ invert = false }) {
           color: "#030305",
           duration: 0.6,
           ease: "power2.out",
-          scrollTrigger: { trigger: el, start: "top 70%", toggleActions: "play none none reverse" },
+          scrollTrigger: {
+            trigger: el,
+            start: "top 70%",
+            toggleActions: "play none none reverse",
+          },
         });
       }
 
@@ -40,18 +44,31 @@ export function Footer({ invert = false }) {
       gsap.to(c, {
         duration: 0.7,
         delay: i * 0.015,
-        scrambleText: { text: c.dataset["fchar"] ?? "", chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%" },
+        scrambleText: {
+          text: c.dataset["fchar"] ?? "",
+          chars: "ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%",
+        },
       });
       gsap.fromTo(
         c,
         { yPercent: 0 },
-        { yPercent: -14, duration: 0.35, delay: i * 0.015, yoyo: true, repeat: 1, ease: "power2.out" },
+        {
+          yPercent: -14,
+          duration: 0.35,
+          delay: i * 0.015,
+          yoyo: true,
+          repeat: 1,
+          ease: "power2.out",
+        },
       );
     });
   };
 
   return (
-    <footer ref={root} className="relative overflow-hidden px-6 pb-10 pt-32 md:px-10">
+    <footer
+      ref={root}
+      className="relative overflow-hidden px-6 pb-10 pt-32 md:px-10"
+    >
       <div
         onPointerEnter={scramble}
         data-cursor="link"
@@ -68,23 +85,41 @@ export function Footer({ invert = false }) {
 
       <div className="font-mono-alt mt-16 flex flex-col gap-6 border-t border-current/20 pt-6 text-[11px] uppercase tracking-[0.22em] md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-2">
-          <a data-cursor="link" href="mailto:abhishektiwari1540@gmail.com" className="text-base normal-case tracking-normal">
+          <a
+            data-cursor="link"
+            href="mailto:abhishektiwari1540@gmail.com"
+            className="text-base normal-case tracking-normal"
+          >
             abhishektiwari1540@gmail.com
           </a>
-          <span className="opacity-60">Open to full stack roles &amp; freelance builds</span>
+          <span className="opacity-60">
+            Open to full stack roles &amp; freelance builds
+          </span>
         </div>
         <div className="flex gap-6">
-          <a data-cursor="link" href="https://www.linkedin.com/in/abhishektiwarii-dev/" target="_blank" rel="noopener noreferrer">
+          <a
+            data-cursor="link"
+            href="https://www.linkedin.com/in/abhishektiwarii-dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             LinkedIn
           </a>
-          <a data-cursor="link" href="https://github.com/abhishektiwari1540" target="_blank" rel="noopener noreferrer">
+          <a
+            data-cursor="link"
+            href="https://github.com/abhishektiwari1540"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             GitHub
           </a>
           <Link data-cursor="link" to="/contact">
             Contact
           </Link>
         </div>
-        <span className="opacity-60">© {new Date().getFullYear()} Abhishek Tiwari</span>
+        <span className="opacity-60">
+          © {new Date().getFullYear()} Abhishek Tiwari
+        </span>
       </div>
     </footer>
   );

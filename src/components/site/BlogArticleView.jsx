@@ -16,8 +16,7 @@ export function BlogArticleView({
   const score = article.seoScore || article.seo_score || 96;
   const coverImage =
     article.coverUrl || article.cover_url || FALLBACK_BLOGS[0].coverUrl;
-  const publishedDate =
-    article.publishedAt || article.published_at || "Today";
+  const publishedDate = article.publishedAt || article.published_at || "Today";
   const tldr =
     article.tldrSummary ||
     article.tldr_summary ||
@@ -111,10 +110,7 @@ export function BlogArticleView({
         </div>
       </div>
 
-      <div
-        onClick={handleArticleBodyClick}
-        className="p-6 md:p-10 space-y-8"
-      >
+      <div onClick={handleArticleBodyClick} className="p-6 md:p-10 space-y-8">
         {coverImage && (
           <div className="relative w-full max-h-96 overflow-hidden rounded-2xl border border-border/50 bg-background/60 shadow-lg">
             <img

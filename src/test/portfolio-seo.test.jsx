@@ -28,7 +28,9 @@ describe("Canonical Portfolio Knowledge Base (Unit)", () => {
     const byId = Object.fromEntries(PROJECTS_META.map((p) => [p.id, p]));
     expect(byId.richestlife.role).toMatch(/Energy Management/i);
     expect(byId.richestlife.blurb).toMatch(/Super Life Code/i);
-    expect(byId.safegent.role).toMatch(/Security Operations & Guard Rostering/i);
+    expect(byId.safegent.role).toMatch(
+      /Security Operations & Guard Rostering/i,
+    );
     expect(byId.idmitra.role).toMatch(/ID Card/i);
     expect(byId.tenniskhelo.name).toBe("TennisKhelo");
     expect(byId.ghpjaipur.name).toBe("GHP Jaipur");

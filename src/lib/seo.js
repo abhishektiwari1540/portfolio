@@ -184,9 +184,7 @@ export function buildRouteSeo(pathname, overrides = {}) {
         },
       })),
     });
-    jsonLd.push(
-      buildBreadcrumbNode([{ name: "Home", url: `${SITE_URL}/` }]),
-    );
+    jsonLd.push(buildBreadcrumbNode([{ name: "Home", url: `${SITE_URL}/` }]));
   } else {
     jsonLd.push(
       buildBreadcrumbNode([
@@ -292,8 +290,7 @@ export function buildBlogArticleSeo(article) {
     article?.tldrSummary ||
     article?.tldr_summary ||
     ROUTE_META["/blog"].description;
-  const coverUrl =
-    article?.coverUrl || article?.cover_url || PROFILE.ogImage;
+  const coverUrl = article?.coverUrl || article?.cover_url || PROFILE.ogImage;
 
   const headTags = buildHeadTags({
     title,

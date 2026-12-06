@@ -80,15 +80,24 @@ function Hero() {
       id="top"
       className="relative flex h-screen items-center overflow-hidden px-6 md:px-10"
     >
-      <div ref={lockup} className="w-full will-change-transform grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+      <div
+        ref={lockup}
+        className="w-full will-change-transform grid grid-cols-1 md:grid-cols-12 items-center gap-8"
+      >
         <h1 className="md:col-span-8">
           <span className="mask-line">
-            <span ref={l1} className="display block whitespace-nowrap text-[clamp(2.6rem,8.5vw,11rem)]">
+            <span
+              ref={l1}
+              className="display block whitespace-nowrap text-[clamp(2.6rem,8.5vw,11rem)]"
+            >
               Full Stack
             </span>
           </span>
           <span className="mask-line">
-            <span ref={l2} className="display block whitespace-nowrap text-[clamp(2.6rem,8.5vw,11rem)]">
+            <span
+              ref={l2}
+              className="display block whitespace-nowrap text-[clamp(2.6rem,8.5vw,11rem)]"
+            >
               Developer
             </span>
           </span>
@@ -97,16 +106,27 @@ function Hero() {
         <div className="md:col-span-4 flex flex-col items-start gap-4 border-l border-border/40 pl-6 md:pl-10">
           <div className="flex items-center gap-2.5 rounded-full border border-border/60 bg-card/60 px-4 py-1.5 backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-mono-alt text-[10px] uppercase tracking-[0.2em] text-foreground/80">Available for projects</span>
+            <span className="font-mono-alt text-[10px] uppercase tracking-[0.2em] text-foreground/80">
+              Available for projects
+            </span>
           </div>
           <p className="font-mono-alt text-xs leading-relaxed text-muted-foreground max-w-[32ch]">
-            Architecting & building high-scale web platforms, responsive interfaces, real-time engines & automated pipelines.
+            Architecting & building high-scale web platforms, responsive
+            interfaces, real-time engines & automated pipelines.
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
-            <span className="font-mono-alt text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-foreground/5 border border-border/40 text-foreground/75">React 19</span>
-            <span className="font-mono-alt text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-foreground/5 border border-border/40 text-foreground/75">Laravel</span>
-            <span className="font-mono-alt text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-foreground/5 border border-border/40 text-foreground/75">Node.js</span>
-            <span className="font-mono-alt text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-foreground/5 border border-border/40 text-foreground/75">GSAP</span>
+            <span className="font-mono-alt text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-foreground/5 border border-border/40 text-foreground/75">
+              React 19
+            </span>
+            <span className="font-mono-alt text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-foreground/5 border border-border/40 text-foreground/75">
+              Laravel
+            </span>
+            <span className="font-mono-alt text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-foreground/5 border border-border/40 text-foreground/75">
+              Node.js
+            </span>
+            <span className="font-mono-alt text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-foreground/5 border border-border/40 text-foreground/75">
+              GSAP
+            </span>
           </div>
         </div>
       </div>
@@ -142,7 +162,10 @@ function Facts() {
   }, []);
 
   return (
-    <section ref={wrap} className="grid grid-cols-2 border-b border-border md:grid-cols-4">
+    <section
+      ref={wrap}
+      className="grid grid-cols-2 border-b border-border md:grid-cols-4"
+    >
       {FACTS.map((f, i) => (
         <div
           key={f.label}
@@ -180,7 +203,12 @@ function FeaturedWork() {
     e.preventDefault();
     e.stopPropagation();
     if (previewRef.current) {
-      gsap.to(previewRef.current, { opacity: 0, scale: 0.8, duration: 0.2, overwrite: "auto" });
+      gsap.to(previewRef.current, {
+        opacity: 0,
+        scale: 0.8,
+        duration: 0.2,
+        overwrite: "auto",
+      });
     }
     openProjectModal(p);
   };
@@ -199,7 +227,10 @@ function FeaturedWork() {
       gsap.set(preview, { opacity: 0, scale: 0.82 });
       xTo = gsap.quickTo(preview, "x", { duration: 0.35, ease: "power3.out" });
       yTo = gsap.quickTo(preview, "y", { duration: 0.35, ease: "power3.out" });
-      rotTo = gsap.quickTo(preview, "rotation", { duration: 0.45, ease: "power2.out" });
+      rotTo = gsap.quickTo(preview, "rotation", {
+        duration: 0.45,
+        ease: "power2.out",
+      });
     }
 
     let lastX = 0;
@@ -215,7 +246,11 @@ function FeaturedWork() {
         targetX = e.clientX - previewW - 35;
       }
       let targetY = e.clientY - previewH / 2;
-      targetY = gsap.utils.clamp(20, window.innerHeight - previewH - 20, targetY);
+      targetY = gsap.utils.clamp(
+        20,
+        window.innerHeight - previewH - 20,
+        targetY,
+      );
 
       xTo(targetX);
       yTo(targetY);
@@ -244,12 +279,15 @@ function FeaturedWork() {
             gsap.fromTo(
               previewImgRef.current,
               { scale: 1.08, opacity: 0.85 },
-              { scale: 1, opacity: 1, duration: 0.35, ease: "power2.out" }
+              { scale: 1, opacity: 1, duration: 0.35, ease: "power2.out" },
             );
           }
-          if (previewTitleRef.current) previewTitleRef.current.textContent = p.name;
-          if (previewRoleRef.current) previewRoleRef.current.textContent = p.role;
-          if (previewYearRef.current) previewYearRef.current.textContent = p.year;
+          if (previewTitleRef.current)
+            previewTitleRef.current.textContent = p.name;
+          if (previewRoleRef.current)
+            previewRoleRef.current.textContent = p.role;
+          if (previewYearRef.current)
+            previewYearRef.current.textContent = p.year;
 
           // Reveal Floating Image Card at exact pointer coordinates
           if (previewRef.current && e) {
@@ -260,7 +298,11 @@ function FeaturedWork() {
               targetX = e.clientX - previewW - 35;
             }
             let targetY = e.clientY - previewH / 2;
-            targetY = gsap.utils.clamp(20, window.innerHeight - previewH - 20, targetY);
+            targetY = gsap.utils.clamp(
+              20,
+              window.innerHeight - previewH - 20,
+              targetY,
+            );
 
             gsap.killTweensOf(previewRef.current);
             gsap.set(previewRef.current, { x: targetX, y: targetY });
@@ -320,7 +362,8 @@ function FeaturedWork() {
       });
 
       if (okDecorative()) {
-        const headerLeft = headerRef.current?.querySelector("[data-h-left]") || null;
+        const headerLeft =
+          headerRef.current?.querySelector("[data-h-left]") || null;
         if (headerLeft) {
           gsap.from(headerLeft, {
             x: -18,
@@ -347,7 +390,11 @@ function FeaturedWork() {
             .fromTo(
               row,
               { clipPath: "inset(0% 100% 0% 0%)" },
-              { clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: MOTION.ease.inOut },
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                duration: 0.85,
+                ease: MOTION.ease.inOut,
+              },
               0,
             )
             .fromTo(
@@ -358,17 +405,20 @@ function FeaturedWork() {
             );
         });
 
-        gsap.to(rows.map((r) => r.querySelector("[data-row-meta]")).filter(Boolean), {
-          x: 0,
-          scrollTrigger: {
-            trigger: container,
-            start: "top 85%",
-            end: "bottom 25%",
-            scrub: 1.4,
+        gsap.to(
+          rows.map((r) => r.querySelector("[data-row-meta]")).filter(Boolean),
+          {
+            x: 0,
+            scrollTrigger: {
+              trigger: container,
+              start: "top 85%",
+              end: "bottom 25%",
+              scrub: 1.4,
+            },
+            xPercent: -8,
+            duration: 1,
           },
-          xPercent: -8,
-          duration: 1,
-        });
+        );
       }
     }, container);
 
@@ -385,7 +435,9 @@ function FeaturedWork() {
         className="font-mono-alt mb-10 flex items-baseline justify-between text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
       >
         <span data-h-left>Selected work</span>
-        <span className="font-mono-alt text-muted-foreground">{PROJECTS.length} projects</span>
+        <span className="font-mono-alt text-muted-foreground">
+          {PROJECTS.length} projects
+        </span>
       </div>
 
       <div className="relative">
@@ -424,7 +476,9 @@ function FeaturedWork() {
                 data-row-meta
                 data-scramble-ready
                 className={`font-mono-alt hidden text-[11px] uppercase tracking-[0.2em] md:block will-change-transform transition-all duration-400 ease-out ${
-                  isHovered ? "text-accent -translate-x-3 font-bold" : "text-muted-foreground translate-x-0"
+                  isHovered
+                    ? "text-accent -translate-x-3 font-bold"
+                    : "text-muted-foreground translate-x-0"
                 }`}
               >
                 {p.role} — {p.year}
@@ -450,14 +504,23 @@ function FeaturedWork() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
           <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white font-mono-alt text-[11px] uppercase tracking-[0.16em]">
             <div className="flex flex-col truncate max-w-[270px]">
-              <span ref={previewTitleRef} className="font-semibold text-white/95 drop-shadow-md text-[13px] tracking-wider">
+              <span
+                ref={previewTitleRef}
+                className="font-semibold text-white/95 drop-shadow-md text-[13px] tracking-wider"
+              >
                 {featured[0]?.name}
               </span>
-              <span ref={previewRoleRef} className="text-[10px] text-white/70 truncate">
+              <span
+                ref={previewRoleRef}
+                className="text-[10px] text-white/70 truncate"
+              >
                 {featured[0]?.role}
               </span>
             </div>
-            <span ref={previewYearRef} className="text-accent font-bold drop-shadow-md text-[12px]">
+            <span
+              ref={previewYearRef}
+              className="text-accent font-bold drop-shadow-md text-[12px]"
+            >
               {featured[0]?.year}
             </span>
           </div>
@@ -490,8 +553,9 @@ function Intro() {
         data-skew
         className="max-w-4xl text-[clamp(1.4rem,3.2vw,2.6rem)] leading-[1.2] tracking-tight"
       >
-        I build the whole thing — schema, API, interface — and I keep it fast once real users
-        arrive. Three years across booking platforms, fintech dashboards and identity systems.
+        I build the whole thing — schema, API, interface — and I keep it fast
+        once real users arrive. Three years across booking platforms, fintech
+        dashboards and identity systems.
       </p>
     </section>
   );
@@ -527,7 +591,8 @@ function ServicesSection() {
         duration: okDecorative() ? 1.2 : 0.2,
         ease: okDecorative() ? "expo.out" : "none",
         onUpdate: () => {
-          if (counter.current) counter.current.textContent = `[${Math.round(n.v)}]`;
+          if (counter.current)
+            counter.current.textContent = `[${Math.round(n.v)}]`;
         },
       });
       gsap.fromTo(
@@ -539,8 +604,12 @@ function ServicesSection() {
           duration: 0.7,
           ease: "power2.out",
           stagger: 0.05,
-          scrollTrigger: { trigger: section.current, start: "top 92%", once: true },
-        }
+          scrollTrigger: {
+            trigger: section.current,
+            start: "top 92%",
+            once: true,
+          },
+        },
       );
     }, section);
     return () => ctx.revert();
@@ -553,25 +622,38 @@ function ServicesSection() {
       ease: okDecorative() ? "expo.inOut" : "none",
       scale: false,
       absolute: false,
-      onEnter: (els) => gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.4 }),
+      onEnter: (els) =>
+        gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.4 }),
       onLeave: (els) => gsap.to(els, { opacity: 0, duration: 0.3 }),
     });
   }, [filter]);
 
   const pick = (f) => {
     if (!grid.current) return;
-    state.current = Flip.getState(grid.current.querySelectorAll("[data-service]"));
+    state.current = Flip.getState(
+      grid.current.querySelectorAll("[data-service]"),
+    );
     setFilter(f);
   };
 
   return (
-    <section ref={section} id="services" className="scroll-mt-24 px-6 py-28 md:px-10">
+    <section
+      ref={section}
+      id="services"
+      className="scroll-mt-24 px-6 py-28 md:px-10"
+    >
       <div className="flex flex-col justify-end gap-8 pb-14 md:flex-row md:items-end md:justify-between">
         <div className="flex items-start gap-6">
-          <h2 ref={title} className="display text-[clamp(2.4rem,10vw,11rem)] leading-[0.9]">
+          <h2
+            ref={title}
+            className="display text-[clamp(2.4rem,10vw,11rem)] leading-[0.9]"
+          >
             Services
           </h2>
-          <span ref={counter} className="font-mono-alt mt-3 text-sm tracking-[0.2em] text-accent font-bold">
+          <span
+            ref={counter}
+            className="font-mono-alt mt-3 text-sm tracking-[0.2em] text-accent font-bold"
+          >
             [{SERVICES.length}]
           </span>
         </div>
@@ -599,10 +681,7 @@ function ServicesSection() {
         </div>
       </div>
 
-      <section
-        ref={grid}
-        className="grid gap-4 md:grid-cols-12"
-      >
+      <section ref={grid} className="grid gap-4 md:grid-cols-12">
         {visible.map((s) => (
           <article
             key={s.title}
@@ -618,7 +697,9 @@ function ServicesSection() {
                 <span className="h-2 w-2 rounded-full bg-accent/60 group-hover:bg-accent transition-colors" />
               </div>
 
-              <h2 className="display text-xl md:text-3xl text-foreground group-hover:text-accent transition-colors">{s.title}</h2>
+              <h2 className="display text-xl md:text-3xl text-foreground group-hover:text-accent transition-colors">
+                {s.title}
+              </h2>
               <p className="text-sm md:text-base leading-relaxed text-muted-foreground pt-1">
                 {s.body}
               </p>
@@ -649,8 +730,14 @@ function ContactSocial({ label, href }) {
     const el = box.current;
     const ic = icon.current;
     if (!el || !ic) return;
-    const xTo = gsap.quickTo(ic, "x", { duration: 0.75, ease: "elastic.out(1, 0.35)" });
-    const yTo = gsap.quickTo(ic, "y", { duration: 0.75, ease: "elastic.out(1, 0.35)" });
+    const xTo = gsap.quickTo(ic, "x", {
+      duration: 0.75,
+      ease: "elastic.out(1, 0.35)",
+    });
+    const yTo = gsap.quickTo(ic, "y", {
+      duration: 0.75,
+      ease: "elastic.out(1, 0.35)",
+    });
     const move = (e) => {
       const r = el.getBoundingClientRect();
       xTo((e.clientX - (r.left + r.width / 2)) * 0.75);
@@ -677,7 +764,10 @@ function ContactSocial({ label, href }) {
       data-cursor="link"
       className="flex h-28 w-28 md:h-56 md:w-56 items-center justify-center rounded-full border border-border will-change-transform transition-colors hover:border-accent hover:text-accent"
     >
-      <span ref={icon} className="font-mono-alt text-xs md:text-sm uppercase tracking-[0.25em]">
+      <span
+        ref={icon}
+        className="font-mono-alt text-xs md:text-sm uppercase tracking-[0.25em]"
+      >
         {label}
       </span>
     </a>
@@ -704,7 +794,11 @@ function ContactSection() {
           duration: 1.1,
           ease: "expo.out",
           stagger: 0.025,
-          scrollTrigger: { trigger: section.current, start: "top 88%", once: true },
+          scrollTrigger: {
+            trigger: section.current,
+            start: "top 88%",
+            once: true,
+          },
         });
 
         const move = (e) => {
@@ -757,8 +851,15 @@ function ContactSection() {
   };
 
   return (
-    <section ref={section} id="contact" className="scroll-mt-24 overflow-hidden px-6 py-28 md:px-10">
-      <section ref={hero} className="flex min-h-[70vh] flex-col justify-center gap-16 pt-10">
+    <section
+      ref={section}
+      id="contact"
+      className="scroll-mt-24 overflow-hidden px-6 py-28 md:px-10"
+    >
+      <section
+        ref={hero}
+        className="flex min-h-[70vh] flex-col justify-center gap-16 pt-10"
+      >
         <h2 className="display flex flex-wrap text-[clamp(2.6rem,11.5vw,12rem)] leading-[0.9]">
           {CONTACT_HEADLINE.split("").map((ch, i) => (
             <span key={i} className="mask-line">
@@ -801,8 +902,14 @@ function ContactSection() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-8 pb-8">
-          <ContactSocial label="LinkedIn" href="https://www.linkedin.com/in/abhishektiwarii-dev/" />
-          <ContactSocial label="GitHub" href="https://github.com/abhishektiwari1540" />
+          <ContactSocial
+            label="LinkedIn"
+            href="https://www.linkedin.com/in/abhishektiwarii-dev/"
+          />
+          <ContactSocial
+            label="GitHub"
+            href="https://github.com/abhishektiwari1540"
+          />
         </div>
       </section>
     </section>

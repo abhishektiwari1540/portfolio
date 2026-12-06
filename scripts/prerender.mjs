@@ -15,19 +15,22 @@ function escapeHtmlAttr(value) {
 
 function buildHeadMarkup(seo) {
   const safeJsonLd = JSON.stringify(seo.jsonLd).replace(/</g, "\\u003c");
+  const getMeta = (key, attr = "property") =>
+    seo.meta.find((m) => m[attr] === key)?.content || "";
+
   return `<!--seo-head-start-->
     <title>${escapeHtmlAttr(seo.title)}</title>
     <meta name="description" content="${escapeHtmlAttr(seo.description)}" />
     <link rel="canonical" href="${escapeHtmlAttr(seo.canonical)}" />
-    <meta property="og:type" content="${seo.canonical.includes("/blog/") ? "article" : "website"}" />
+    <meta property="og:type" content="${escapeHtmlAttr(getMeta("og:type") || "website")}" />
     <meta property="og:url" content="${escapeHtmlAttr(seo.canonical)}" />
-    <meta property="og:title" content="${escapeHtmlAttr(seo.title)}" />
-    <meta property="og:description" content="${escapeHtmlAttr(seo.description)}" />
-    <meta property="og:image" content="${escapeHtmlAttr(seo.meta.find((m) => m.property === "og:image")?.content || "")}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escapeHtmlAttr(seo.title)}" />
-    <meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />
-    <meta name="twitter:image" content="${escapeHtmlAttr(seo.meta.find((m) => m.name === "twitter:image")?.content || "")}" />
+    <meta property="og:title" content="${escapeHtmlAttr(getMeta("og:title") || seo.title)}" />
+    <meta property="og:description" content="${escapeHtmlAttr(getMeta("og:description") || seo.description)}" />
+    <meta property="og:image" content="${escapeHtmlAttr(getMeta("og:image"))}" />
+    <meta name="twitter:card" content="${escapeHtmlAttr(getMeta("twitter:card", "name") || "summary_large_image")}" />
+    <meta name="twitter:title" content="${escapeHtmlAttr(getMeta("twitter:title", "name") || seo.title)}" />
+    <meta name="twitter:description" content="${escapeHtmlAttr(getMeta("twitter:description", "name") || seo.description)}" />
+    <meta name="twitter:image" content="${escapeHtmlAttr(getMeta("twitter:image", "name"))}" />
     <script id="route-jsonld" type="application/ld+json">${safeJsonLd}</script>
     <!--seo-head-end-->`;
 }
@@ -51,10 +54,7 @@ export async function prerenderDist({
 } = {}) {
   const distDir = path.resolve(rootDir, "dist");
   const ssrDir = path.resolve(rootDir, ".ssr-dist");
-  const templateHtml = readFileSync(
-    path.join(distDir, "index.html"),
-    "utf-8",
-  );
+  const templateHtml = readFileSync(path.join(distDir, "index.html"), "utf-8");
 
   const artifacts = await writeSeoArtifacts({
     outDirs: ["public", "dist"],

@@ -146,9 +146,7 @@ describe("Routes, Blog Slug Indexing, Bug Fixes & Cleanup (Integration)", () => 
     });
     const router = createAppRouter({ history });
 
-    const { getByText, getByPlaceholderText } = render(
-      <App router={router} />,
-    );
+    const { getByText, getByPlaceholderText } = render(<App router={router} />);
 
     await waitFor(() => {
       expect(router.state.location.pathname).toBe(
@@ -162,9 +160,7 @@ describe("Routes, Blog Slug Indexing, Bug Fixes & Cleanup (Integration)", () => 
       await router.navigate({ to: "/blog" });
     });
 
-    const searchInput = await waitFor(() =>
-      getByPlaceholderText(/Search/i),
-    );
+    const searchInput = await waitFor(() => getByPlaceholderText(/Search/i));
     fireEvent.change(searchInput, { target: { value: "tenniskhelo" } });
 
     await waitFor(() => {
@@ -177,7 +173,8 @@ describe("Routes, Blog Slug Indexing, Bug Fixes & Cleanup (Integration)", () => 
   });
 
   it("generates accurate llms.txt, llms-full.txt, openapi.json, robots.txt, and sitemap.xml via SEO generator", async () => {
-    const { buildSeoArtifacts } = await import("../../scripts/generate-seo-assets.mjs");
+    const { buildSeoArtifacts } =
+      await import("../../scripts/generate-seo-assets.mjs");
     const artifacts = await buildSeoArtifacts({ fetchRemoteBlogs: false });
 
     expect(artifacts.llmsTxt).toContain("3+ years");

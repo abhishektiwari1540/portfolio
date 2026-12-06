@@ -55,9 +55,13 @@ export function ChampionBlogSection() {
     if (copyBtn) {
       e.preventDefault();
       e.stopPropagation();
-      const codeBlock = copyBtn.closest(".code-block-container")?.querySelector("code");
+      const codeBlock = copyBtn
+        .closest(".code-block-container")
+        ?.querySelector("code");
       if (codeBlock) {
-        navigator.clipboard?.writeText(codeBlock.innerText || codeBlock.textContent || "");
+        navigator.clipboard?.writeText(
+          codeBlock.innerText || codeBlock.textContent || "",
+        );
         const span = copyBtn.querySelector("span") || copyBtn;
         const originalText = span.textContent;
         span.textContent = "Copied! ✓";
@@ -73,7 +77,9 @@ export function ChampionBlogSection() {
   const activeChampion = champion || FALLBACK_BLOGS[0];
   const score = activeChampion.seoScore || activeChampion.seo_score || 96;
   const coverImage =
-    activeChampion.coverUrl || activeChampion.cover_url || FALLBACK_BLOGS[0].coverUrl;
+    activeChampion.coverUrl ||
+    activeChampion.cover_url ||
+    FALLBACK_BLOGS[0].coverUrl;
   const publishedDate =
     activeChampion.publishedAt || activeChampion.published_at || "Today";
   const keyword =
@@ -102,7 +108,8 @@ export function ChampionBlogSection() {
               Today&apos;s #1 Winner Tech Blog
             </h2>
             <p className="mt-2 text-xs sm:text-sm font-mono text-muted-foreground">
-              Evaluated each day across 12 candidate architectures. Only the #1 Champion is featured.
+              Evaluated each day across 12 candidate architectures. Only the #1
+              Champion is featured.
             </p>
           </div>
 
@@ -141,7 +148,9 @@ export function ChampionBlogSection() {
                   <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground mb-3">
                     <span>📅 {publishedDate}</span>
                     <span>•</span>
-                    <span className="text-accent font-medium">Focus: {keyword}</span>
+                    <span className="text-accent font-medium">
+                      Focus: {keyword}
+                    </span>
                   </div>
 
                   <h3

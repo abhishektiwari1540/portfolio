@@ -60,9 +60,7 @@ export function renderMarkdown(md) {
     .replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_m, lang, code) =>
       renderCodeBlock(lang || "code", code),
     )
-    .replace(/```([\s\S]*?)```/g, (_m, code) =>
-      renderCodeBlock("", code),
-    )
+    .replace(/```([\s\S]*?)```/g, (_m, code) => renderCodeBlock("", code))
     .replace(
       /`([^`]+)`/g,
       '<code class="bg-accent/15 text-accent px-1.5 py-0.5 rounded font-mono text-xs font-semibold">$1</code>',

@@ -59,7 +59,11 @@ function Bio() {
     const ctx = gsap.context(() => {
       const figures = [
         { el: figureLeftRef.current, cap: captionLeftRef.current, delay: 0 },
-        { el: figureRightRef.current, cap: captionRightRef.current, delay: 0.12 },
+        {
+          el: figureRightRef.current,
+          cap: captionRightRef.current,
+          delay: 0.12,
+        },
       ].filter((f) => f.el);
       figures.forEach(({ el, cap, delay }) => {
         const tl = gsap.timeline({
@@ -72,7 +76,13 @@ function Bio() {
         tl.fromTo(
           el,
           { opacity: 0, yPercent: 10, scale: 1.03 },
-          { opacity: 1, yPercent: 0, scale: 1, duration: 1.1, ease: "expo.out" },
+          {
+            opacity: 1,
+            yPercent: 0,
+            scale: 1,
+            duration: 1.1,
+            ease: "expo.out",
+          },
           delay,
         );
         if (cap) {
@@ -89,7 +99,10 @@ function Bio() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="grid gap-10 px-6 py-24 md:grid-cols-12 md:px-10 items-start">
+    <section
+      ref={sectionRef}
+      className="grid gap-10 px-6 py-24 md:grid-cols-12 md:px-10 items-start"
+    >
       <div className="md:col-span-3">
         <div className="flex items-center gap-2 mb-4">
           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -97,7 +110,10 @@ function Bio() {
             Bio & Background
           </p>
         </div>
-        <figure ref={figureLeftRef} className="mt-6 hidden w-full md:block group">
+        <figure
+          ref={figureLeftRef}
+          className="mt-6 hidden w-full md:block group"
+        >
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border/70 bg-card shadow-lg transition-all duration-500 group-hover:border-accent/60 group-hover:shadow-2xl">
             <img
               src={leftPortrait}
@@ -124,7 +140,10 @@ function Bio() {
       </div>
 
       <div className="md:col-span-5 space-y-8">
-        <figure ref={mobileFigureRef} className="w-full aspect-[4/3] overflow-hidden rounded-xl border border-border md:hidden">
+        <figure
+          ref={mobileFigureRef}
+          className="w-full aspect-[4/3] overflow-hidden rounded-xl border border-border md:hidden"
+        >
           <img
             src={leftPortrait}
             alt="Abhishek Tiwari — Jaipur"
@@ -143,13 +162,34 @@ function Bio() {
           </h2>
         </div>
 
-        <p ref={ref} data-skew className="text-[clamp(1.1rem,2vw,1.6rem)] leading-[1.4] text-foreground/90 font-sans">
-          Results-driven Full Stack Web &amp; App Developer with 3+ years of hands-on experience building scalable web platforms, RESTful APIs, admin dashboards, and real-time applications. Proficient in <strong className="text-foreground font-semibold">Laravel, React.js, Node.js, and MySQL</strong>, with deep expertise in payment gateway integrations (Razorpay/Stripe), JWT/Sanctum authentication, WebSockets, and SSH cloud deployments.
+        <p
+          ref={ref}
+          data-skew
+          className="text-[clamp(1.1rem,2vw,1.6rem)] leading-[1.4] text-foreground/90 font-sans"
+        >
+          Results-driven Full Stack Web &amp; App Developer with 3+ years of
+          hands-on experience building scalable web platforms, RESTful APIs,
+          admin dashboards, and real-time applications. Proficient in{" "}
+          <strong className="text-foreground font-semibold">
+            Laravel, React.js, Node.js, and MySQL
+          </strong>
+          , with deep expertise in payment gateway integrations
+          (Razorpay/Stripe), JWT/Sanctum authentication, WebSockets, and SSH
+          cloud deployments.
         </p>
 
         {/* Skill Pills */}
         <div className="flex flex-wrap gap-2 pt-2">
-          {["Laravel", "React.js", "Node.js", "WebSockets", "Razorpay / Stripe", "Redis Caching", "JWT / Sanctum", "SSH Deployment"].map((tag) => (
+          {[
+            "Laravel",
+            "React.js",
+            "Node.js",
+            "WebSockets",
+            "Razorpay / Stripe",
+            "Redis Caching",
+            "JWT / Sanctum",
+            "SSH Deployment",
+          ].map((tag) => (
             <span
               key={tag}
               className="rounded-full border border-border/70 bg-secondary/50 px-3 py-1 font-mono-alt text-[11px] uppercase tracking-wider text-foreground/80"
@@ -162,13 +202,17 @@ function Bio() {
         {/* Stats Grid */}
         <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border/50">
           <div className="p-4 rounded-xl border border-border/40 bg-card/40 backdrop-blur-sm">
-            <div className="display text-3xl md:text-4xl text-foreground">3+</div>
+            <div className="display text-3xl md:text-4xl text-foreground">
+              3+
+            </div>
             <div className="font-mono-alt mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Years Engineering Code
             </div>
           </div>
           <div className="p-4 rounded-xl border border-border/40 bg-card/40 backdrop-blur-sm">
-            <div className="display text-3xl md:text-4xl text-foreground">3</div>
+            <div className="display text-3xl md:text-4xl text-foreground">
+              3
+            </div>
             <div className="font-mono-alt mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Production Agencies & Roles
             </div>
@@ -180,7 +224,9 @@ function Bio() {
             </div>
           </div>
           <div className="p-4 rounded-xl border border-border/40 bg-card/40 backdrop-blur-sm">
-            <div className="display text-3xl md:text-4xl text-foreground">99.9%</div>
+            <div className="display text-3xl md:text-4xl text-foreground">
+              99.9%
+            </div>
             <div className="font-mono-alt mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Reliability & Uptime Focus
             </div>
@@ -189,7 +235,10 @@ function Bio() {
       </div>
 
       <div className="md:col-span-4">
-        <figure ref={figureRightRef} className="sticky top-28 hidden w-full md:block group">
+        <figure
+          ref={figureRightRef}
+          className="sticky top-28 hidden w-full md:block group"
+        >
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xl transition-all duration-500 group-hover:border-accent/60 group-hover:shadow-2xl">
             <img
               src={rightPortrait}
@@ -252,7 +301,10 @@ function ExperienceTimeline() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="px-6 py-20 md:px-12 border-t border-border/40 bg-card/10">
+    <section
+      ref={sectionRef}
+      className="px-6 py-20 md:px-12 border-t border-border/40 bg-card/10"
+    >
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border/40 pb-6">
           <div>
@@ -264,7 +316,8 @@ function ExperienceTimeline() {
             </h2>
           </div>
           <p className="font-mono-alt text-xs uppercase tracking-[0.2em] text-muted-foreground max-w-xs">
-            3+ years building production applications across startups &amp; agencies
+            3+ years building production applications across startups &amp;
+            agencies
           </p>
         </div>
 
@@ -278,13 +331,16 @@ function ExperienceTimeline() {
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/40 pb-6">
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono-alt text-xs tracking-widest text-accent">0{idx + 1}</span>
+                    <span className="font-mono-alt text-xs tracking-widest text-accent">
+                      0{idx + 1}
+                    </span>
                     <h3 className="display text-2xl md:text-4xl text-foreground font-semibold">
                       {exp.company}
                     </h3>
                   </div>
                   <p className="font-mono-alt mt-1 text-sm uppercase tracking-wider text-muted-foreground">
-                    {exp.role} <span className="text-accent/80">({exp.location})</span>
+                    {exp.role}{" "}
+                    <span className="text-accent/80">({exp.location})</span>
                   </p>
                 </div>
                 <div className="flex flex-col md:items-end gap-1">
@@ -299,7 +355,10 @@ function ExperienceTimeline() {
 
               <ul className="mt-6 space-y-3">
                 {exp.bullets.map((bullet, bIdx) => (
-                  <li key={bIdx} className="flex items-start gap-3 text-sm md:text-base leading-relaxed text-foreground/85">
+                  <li
+                    key={bIdx}
+                    className="flex items-start gap-3 text-sm md:text-base leading-relaxed text-foreground/85"
+                  >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <span>{bullet}</span>
                   </li>
@@ -342,8 +401,14 @@ function Approach() {
   }, []);
 
   return (
-    <section ref={section} className="relative py-16 md:py-0 md:h-screen md:overflow-hidden border-y border-border/40 bg-card/20">
-      <div ref={track} className="flex flex-col md:flex-row md:h-full md:w-max items-start md:items-center gap-8 px-6 md:px-10">
+    <section
+      ref={section}
+      className="relative py-16 md:py-0 md:h-screen md:overflow-hidden border-y border-border/40 bg-card/20"
+    >
+      <div
+        ref={track}
+        className="flex flex-col md:flex-row md:h-full md:w-max items-start md:items-center gap-8 px-6 md:px-10"
+      >
         <div className="display text-3xl sm:text-4xl md:text-[clamp(3rem,10vw,9rem)] md:w-[45vw] font-bold">
           My
           <span className="inline md:block"> approach</span>
@@ -463,11 +528,19 @@ function EducationAndDeliverables() {
             <ul className="space-y-3 text-sm md:text-base leading-relaxed text-foreground/85">
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                <span>Completed extensive practical projects built with PHP, Laravel, React.js, MySQL, and Java.</span>
+                <span>
+                  Completed extensive practical projects built with PHP,
+                  Laravel, React.js, MySQL, and Java.
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                <span><strong className="text-foreground">Thesis Project:</strong> Real-Time Collaborative Media Platform using Laravel & WebSockets — designed and architected to match modern OTT/streaming platform specifications.</span>
+                <span>
+                  <strong className="text-foreground">Thesis Project:</strong>{" "}
+                  Real-Time Collaborative Media Platform using Laravel &
+                  WebSockets — designed and architected to match modern
+                  OTT/streaming platform specifications.
+                </span>
               </li>
             </ul>
           </div>
@@ -510,7 +583,9 @@ function EducationAndDeliverables() {
             Available for Freelance & Contract Projects
           </h3>
           <p className="mt-2 text-sm text-muted-foreground font-mono-alt">
-            Open to milestone-based or monthly retainer contracts. India-based (Remote/Hybrid) with flexible availability for international meeting overlaps.
+            Open to milestone-based or monthly retainer contracts. India-based
+            (Remote/Hybrid) with flexible availability for international meeting
+            overlaps.
           </p>
         </div>
         <Link
@@ -628,7 +703,9 @@ function CinematicPortrait() {
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>Portrait · 01 — Behind The Code</span>
         </div>
-        <span className="hidden md:inline-block text-white/60">System Architecture & Engineering</span>
+        <span className="hidden md:inline-block text-white/60">
+          System Architecture & Engineering
+        </span>
       </div>
 
       <div

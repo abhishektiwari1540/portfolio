@@ -2,11 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, Flip, registerGsap } from "@/lib/gsap";
 import { useSplitReveal } from "@/components/site/useSplitReveal";
 import { Footer } from "@/components/site/Footer";
-import {
-  SERVICES,
-  TECH_CATEGORIES,
-  WORK_EXPERIENCE,
-} from "@/data/portfolio";
+import { SERVICES, TECH_CATEGORIES, WORK_EXPERIENCE } from "@/data/portfolio";
 
 const FILTERS = ["All", "Architect", "Build", "Automate"];
 
@@ -26,14 +22,15 @@ export function Services() {
         duration: 1.2,
         ease: "expo.out",
         onUpdate: () => {
-          if (counter.current) counter.current.textContent = `[${Math.round(n.v)}]`;
+          if (counter.current)
+            counter.current.textContent = `[${Math.round(n.v)}]`;
         },
       });
 
       gsap.fromTo(
         "[data-service]",
         { opacity: 0.4, y: 24 },
-        { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.05 }
+        { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", stagger: 0.05 },
       );
     }, grid);
     return () => ctx.revert();
@@ -46,34 +43,47 @@ export function Services() {
       ease: "expo.inOut",
       scale: false,
       absolute: false,
-      onEnter: (els) => gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.4 }),
+      onEnter: (els) =>
+        gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.4 }),
       onLeave: (els) => gsap.to(els, { opacity: 0, duration: 0.3 }),
     });
   }, [filter]);
 
   const pick = (f) => {
     if (!grid.current) return;
-    state.current = Flip.getState(grid.current.querySelectorAll("[data-service]"));
+    state.current = Flip.getState(
+      grid.current.querySelectorAll("[data-service]"),
+    );
     setFilter(f);
   };
 
-  const visible = SERVICES.filter((s) => filter === "All" || s.track === filter);
+  const visible = SERVICES.filter(
+    (s) => filter === "All" || s.track === filter,
+  );
 
   return (
     <main className="bg-background text-foreground">
       {/* Header Section */}
       <section className="flex flex-col justify-end gap-8 px-6 pb-12 pt-36 md:px-10">
         <div className="flex items-start gap-6">
-          <h1 ref={title} className="display text-[clamp(3rem,10vw,10rem)] leading-[0.9]">
+          <h1
+            ref={title}
+            className="display text-[clamp(3rem,10vw,10rem)] leading-[0.9]"
+          >
             Services
           </h1>
-          <span ref={counter} className="font-mono-alt mt-4 text-sm tracking-[0.2em] text-accent font-bold">
+          <span
+            ref={counter}
+            className="font-mono-alt mt-4 text-sm tracking-[0.2em] text-accent font-bold"
+          >
             [0]
           </span>
         </div>
 
         <p className="max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
-          Full stack web &amp; mobile app development services, RESTful API architecture, real-time WebSocket systems, and payment integrations built for scalability.
+          Full stack web &amp; mobile app development services, RESTful API
+          architecture, real-time WebSocket systems, and payment integrations
+          built for scalability.
         </p>
 
         <div className="flex flex-wrap gap-3">
@@ -95,7 +105,10 @@ export function Services() {
       </section>
 
       {/* Services Grid (Clean, Fully Visible Body Text, Zero Blank Gap) */}
-      <section ref={grid} className="grid gap-4 px-6 pb-24 md:grid-cols-12 md:px-10">
+      <section
+        ref={grid}
+        className="grid gap-4 px-6 pb-24 md:grid-cols-12 md:px-10"
+      >
         {visible.map((s) => (
           <article
             key={s.title}
@@ -169,7 +182,8 @@ export function Services() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-white/10 pb-4">
                   <div>
                     <h3 className="display text-xl md:text-2xl text-foreground">
-                      {exp.role} <span className="text-accent">@ {exp.company}</span>
+                      {exp.role}{" "}
+                      <span className="text-accent">@ {exp.company}</span>
                     </h3>
                     <p className="font-mono-alt text-xs text-muted-foreground mt-1">
                       📍 {exp.location}
@@ -187,7 +201,10 @@ export function Services() {
 
                 <ul className="space-y-2 pt-2">
                   {exp.bullets.map((b, bIdx) => (
-                    <li key={bIdx} className="text-sm leading-relaxed text-muted-foreground flex items-start gap-2.5">
+                    <li
+                      key={bIdx}
+                      className="text-sm leading-relaxed text-muted-foreground flex items-start gap-2.5"
+                    >
                       <span className="text-accent font-bold mt-0.5">▸</span>
                       <span>{b}</span>
                     </li>

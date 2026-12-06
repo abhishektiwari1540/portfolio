@@ -85,7 +85,7 @@ describe("Public Portfolio & Search API Endpoints (Unit & Integration)", () => {
   it("GET /api/blogs syncs from career-digest.vercel.app and falls back cleanly on network failure", async () => {
     const apiMod = await import("../../api/blogs.js");
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue({
       ok: true,
       json: async () => ({
         success: true,
@@ -112,7 +112,7 @@ describe("Public Portfolio & Search API Endpoints (Unit & Integration)", () => {
     expect(liveData.source).toBe("career-digest");
     expect(liveData.blogs[0].slug).toBe("live-api-post");
 
-    vi.spyOn(globalThis, "fetch").mockRejectedValueOnce(new Error("offline"));
+    fetchSpy.mockRejectedValue(new Error("offline"));
     const fallbackRes = await apiMod.default.fetch(
       new Request("https://www.abhishektiwari.online/api/blogs"),
     );

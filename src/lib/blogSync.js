@@ -69,15 +69,20 @@ export async function fetchSyncedBlogs({ timeoutMs = 4500 } = {}) {
   const rawChamp = champData?.champion || allData?.champion || null;
 
   if (rawList || rawChamp) {
-    const normalizedList = (rawList || [rawChamp])
+    const fallbackList =
+      FALLBACK_BLOGS.map(normalizeBlogArticle).filter(Boolean);
+    const primary = (rawList || [rawChamp, ...fallbackList])
       .map(normalizeBlogArticle)
       .filter(Boolean);
-    const champion = normalizeBlogArticle(rawChamp) || normalizedList[0];
+    const champion = normalizeBlogArticle(rawChamp) || primary[0];
+    const combined = champion
+      ? [champion, ...primary.filter((item) => item.slug !== champion.slug)]
+      : primary;
 
     return {
       source: "career-digest",
       champion,
-      blogs: normalizedList,
+      blogs: combined,
     };
   }
 

@@ -134,7 +134,8 @@ export async function buildSeoArtifacts({
       paths: {
         "/api/profile": {
           get: {
-            summary: "Get canonical developer profile, experience, skills, and discovery URLs",
+            summary:
+              "Get canonical developer profile, experience, skills, and discovery URLs",
             responses: {
               200: { description: "Canonical profile JSON payload" },
             },
@@ -156,7 +157,8 @@ export async function buildSeoArtifacts({
         },
         "/api/blogs": {
           get: {
-            summary: "List synced Career Digest technical articles or fetch by slug",
+            summary:
+              "List synced Career Digest technical articles or fetch by slug",
             parameters: [
               { name: "slug", in: "query", schema: { type: "string" } },
               { name: "champion", in: "query", schema: { type: "string" } },

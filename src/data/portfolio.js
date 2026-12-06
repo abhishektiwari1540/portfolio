@@ -7,7 +7,8 @@ export const PROFILE = {
   experienceYears: "3+",
   careerStart: "2023-03",
   location: "Jaipur, Rajasthan, India",
-  availability: "Open to full stack roles & freelance builds (Remote Worldwide)",
+  availability:
+    "Open to full stack roles & freelance builds (Remote Worldwide)",
   email: "abhishektiwari1540@gmail.com",
   siteUrl: SITE_URL,
   github: "https://github.com/abhishektiwari1540",
@@ -488,8 +489,7 @@ export const FAQS = [
       "Abhishek Tiwari builds modern UIs with React 19, TypeScript, and Tailwind CSS backed by Laravel (PHP) or Node.js/Express APIs, MySQL/PostgreSQL/MongoDB databases, Redis caching, WebSockets, and Vercel or VPS deployments.",
   },
   {
-    question:
-      "Which production platforms has Abhishek Tiwari engineered?",
+    question: "Which production platforms has Abhishek Tiwari engineered?",
     answer:
       "Selected production platforms include TennisKhelo (court booking and live WebSocket racket sports platform), RichestLife (Super Life Code energy management and multi-currency e-commerce platform), IDMitra (bulk ID card automation with OCR and OpenAI), SafeGent (AI cybersecurity and guard rostering platform), and GHP Jaipur (realty, hospitality, healthcare, and education portal).",
   },

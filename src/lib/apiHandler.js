@@ -21,17 +21,14 @@ export function createJsonApiHandler(
       }
 
       if (method !== "GET" && method !== "HEAD") {
-        return new Response(
-          JSON.stringify({ error: "Method Not Allowed" }),
-          {
-            status: 405,
-            headers: {
-              ...CORS_HEADERS,
-              Allow: "GET, HEAD, OPTIONS",
-              "Content-Type": "application/json; charset=utf-8",
-            },
+        return new Response(JSON.stringify({ error: "Method Not Allowed" }), {
+          status: 405,
+          headers: {
+            ...CORS_HEADERS,
+            Allow: "GET, HEAD, OPTIONS",
+            "Content-Type": "application/json; charset=utf-8",
           },
-        );
+        });
       }
 
       try {

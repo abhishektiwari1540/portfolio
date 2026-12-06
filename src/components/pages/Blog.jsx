@@ -91,9 +91,7 @@ export function Blog() {
       }
 
       if (!cancelled) {
-        setApiSearch(
-          searchPortfolio({ query: trimmed, limit: 6, blogs }),
-        );
+        setApiSearch(searchPortfolio({ query: trimmed, limit: 6, blogs }));
       }
     }, 120);
 
@@ -170,8 +168,9 @@ export function Blog() {
             Architectural Deep Dives &amp; Technical Articles
           </h1>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed font-sans max-w-2xl">
-            Each day, an automated 12-blog competition executes across distributed systems, Node.js, and AI.
-            Only the highest-scoring winner is selected and indexed here alongside live portfolio search.
+            Each day, an automated 12-blog competition executes across
+            distributed systems, Node.js, and AI. Only the highest-scoring
+            winner is selected and indexed here alongside live portfolio search.
           </p>
         </div>
 
@@ -301,11 +300,16 @@ export function Blog() {
                   <div>
                     <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground mb-3">
                       <span>
-                        📅 {activeChampion.publishedAt || activeChampion.published_at || "Today"}
+                        📅{" "}
+                        {activeChampion.publishedAt ||
+                          activeChampion.published_at ||
+                          "Today"}
                       </span>
                       <span>•</span>
                       <span className="text-accent font-medium">
-                        Focus: {activeChampion.targetKeyword || activeChampion.target_keyword}
+                        Focus:{" "}
+                        {activeChampion.targetKeyword ||
+                          activeChampion.target_keyword}
                       </span>
                     </div>
 
@@ -315,7 +319,8 @@ export function Blog() {
 
                     <div className="mt-5 p-5 rounded-2xl bg-accent/[0.06] border border-accent/30 border-l-4 border-l-accent shadow-sm">
                       <strong className="text-accent uppercase tracking-wider font-mono-alt block text-[11px] font-bold mb-1.5 flex items-center gap-2">
-                        <span>⚡</span> Direct Answer &amp; Key Takeaway (TL;DR):
+                        <span>⚡</span> Direct Answer &amp; Key Takeaway
+                        (TL;DR):
                       </strong>
                       <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-sans">
                         {activeChampion.tldrSummary ||
@@ -374,7 +379,8 @@ export function Blog() {
               No matching articles found
             </h3>
             <p className="text-xs font-mono text-muted-foreground mt-2">
-              Try adjusting your search query or selecting a different topic tag.
+              Try adjusting your search query or selecting a different topic
+              tag.
             </p>
             <button
               type="button"
@@ -419,7 +425,9 @@ export function Blog() {
                   </div>
 
                   <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground mb-2">
-                    <span>📅 {post.publishedAt || post.published_at || "Recent"}</span>
+                    <span>
+                      📅 {post.publishedAt || post.published_at || "Recent"}
+                    </span>
                     <span>•</span>
                     <span className="text-accent font-medium">
                       {post.targetKeyword || "Technical Deep Dive"}

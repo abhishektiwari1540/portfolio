@@ -6,26 +6,48 @@ import { Analytics } from "@vercel/analytics/react";
 import { routeTree } from "./routeTree.gen";
 import "./styles.css";
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 60_000,
-      refetchOnWindowFocus: false,
+let defaultQueryClient;
+let defaultRouter;
+
+/** Create the shared TanStack Query client with portfolio caching defaults. */
+export function createAppQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 60_000,
+        refetchOnWindowFocus: false,
+      },
     },
-  },
-});
+  });
+}
 
-const router = createRouter({
-  routeTree,
-  context: { queryClient },
-  scrollRestoration: true,
-  defaultPreloadStaleTime: 0,
-  defaultPendingMs: 0,
-});
+/** Create the TanStack Router instance bound to the query client context. */
+export function createAppRouter({
+  queryClient = createAppQueryClient(),
+  history,
+} = {}) {
+  return createRouter({
+    routeTree,
+    context: { queryClient },
+    ...(history ? { history } : {}),
+    scrollRestoration: true,
+    defaultPreloadStaleTime: 0,
+    defaultPendingMs: 0,
+  });
+}
 
-const rootElement = document.getElementById("root");
-if (!rootElement) {
-  throw new Error("Root element #root not found in index.html");
+function getDefaultQueryClient() {
+  if (!defaultQueryClient) {
+    defaultQueryClient = createAppQueryClient();
+  }
+  return defaultQueryClient;
+}
+
+function getDefaultRouter(queryClient) {
+  if (!defaultRouter) {
+    defaultRouter = createAppRouter({ queryClient });
+  }
+  return defaultRouter;
 }
 
 ReactDOM.createRoot(rootElement).render(

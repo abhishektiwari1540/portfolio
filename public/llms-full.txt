@@ -1,0 +1,131 @@
+# Abhishek Tiwari — Complete Portfolio & Technical Knowledge Base
+
+> Full stack developer with 3+ years of production experience building multi-tenant booking platforms, energy & portfolio management portals, bulk ID automation pipelines, real-time security operations consoles, and AI-integrated web applications with React 19, Laravel (PHP), Node.js, MySQL, Redis, and WebSockets.
+
+## Work Experience
+### Full Stack Developer @ GoScopify (May 2025 – Present)
+- Location: Murlipura Scheme, Jaipur
+- Stack: Laravel · React · Node.js · WebSockets
+- Developed file upload systems, media handling modules, and real-time notification features for a digital media platform.
+- Built Node.js microservices for real-time features using WebSockets, background task queues, and API processing pipelines.
+- Designed interactive, mobile-responsive UIs using React.js and Inertia.js with seamless Laravel backend integration.
+- Implemented service–repository design patterns, robust validation, centralized error handling, and MVC best practices.
+- Managed deployment on cloud hosting environments with SSH, environment configuration, and uptime monitoring.
+
+### Backend Developer @ Owebest Technology (Apr 2024 – May 2025)
+- Location: Malviya Nagar, Jaipur
+- Stack: Laravel · REST APIs · Razorpay/Stripe · Redis
+- Architected and built RESTful APIs, CRUD modules, and role-based authentication systems (RBAC) using Laravel, Eloquent ORM, and MySQL.
+- Integrated payment gateways (Razorpay, Stripe) and multiple third-party APIs; implemented secure JWT/Sanctum authentication flows.
+- Improved application performance via query optimization, caching strategies (Redis), queue workers, and scheduled cron jobs.
+- Established robust exception handling, logging, and clean code practices; managed API versioning and staging/production deployments.
+- Delivered admin dashboards and CMS-style panel functionality for client web platforms across multiple industries.
+
+### Junior Web Developer @ Web Genesis (Mar 2023 – Apr 2024)
+- Location: Vivek Vihar Mansarovar, Jaipur
+- Stack: PHP · Laravel · MySQL · Frontend UI
+- Built dynamic web modules using PHP, Laravel, and MySQL; integrated REST APIs for data exchange with external services.
+- Developed responsive, mobile-friendly UIs with HTML5, CSS3, JavaScript (ES6+), and reusable component architecture.
+- Implemented CRUD operations, form validations, basic authentication flows, and SEO-friendly page structures.
+- Optimized database queries, improved page load speeds, and ensured smooth backend–frontend communication.
+
+## Engineering Services
+- **Full Stack Web & Mobile Apps** [Build]: Custom React 19 & Inertia.js web applications backed by Laravel or Node.js microservices. Built with clean architecture, responsive UI/UX, and cloud deployment pipelines. (React 19, Laravel, Node.js, Inertia.js, MySQL)
+- **RESTful APIs & Microservices** [Architect]: Scalable API design with Eloquent ORM, JWT/Sanctum authentication, role-based access control (RBAC), input validation, and strict versioning. (Laravel, Node.js, JWT, Sanctum, REST APIs)
+- **Real-Time & WebSocket Engines** [Build]: Live WebSocket messaging, real-time match/court updates, presence indicators, background task queues, and instant notification pipelines. (WebSockets, Queue Workers, Node.js, Cron Jobs)
+- **Payment Gateway Integrations** [Automate]: Seamless integration of Razorpay and Stripe payment flows, automated invoice generation, webhooks, multi-currency transactions, and security audits. (Razorpay, Stripe, Webhooks, Security Auth)
+- **Admin Dashboards & CMS Panels** [Build]: High-performance administrative panels with complex data tables, bulk processing tools, role management, and real-time analytics reporting. (React, MySQL, Tailwind CSS, Data Grids)
+- **Database Architecture & Query Surgery** [Architect]: Schema design, indexing strategies, query surgery, Redis caching, and database performance tuning for high-throughput MySQL applications. (MySQL, Redis Caching, Database Surgery, Indexing)
+- **DevOps, SSH & Cloud Deployment** [Automate]: SSH server configuration, Hostinger VPS & shared hosting deployment, Cloudflare CDN integration, Git version control, and 24/7 uptime monitoring. (Hostinger VPS, SSH, Cloudflare CDN, Git, Uptime Monitoring)
+
+## Key Deliverables
+- Corporate Websites & Landing Pages
+- Payment Gateway Integrations (Razorpay/Stripe)
+- Admin Dashboards & CMS Panels
+- Mobile-Responsive Web Apps (PWA-Ready)
+- RESTful APIs & Node.js Microservices
+- Campaign Microsites & SEO Pages
+- Real-Time / OTT-Style Media Platforms
+- Deployment, Maintenance & Support Docs
+
+## Production Case Studies (Detailed)
+### TennisKhelo — Court Booking & Racket Sports Platform (2025)
+- Company: TENNISKHELO INNOVATION PRIVATE LIMITED (Gopalpura Bypass, Jaipur, Rajasthan)
+- Stack: Laravel 10, React 18, WebSockets, MySQL, Laravel Vapor, PostgreSQL
+- URL: https://www.abhishektiwari.online/work#tenniskhelo | Live: https://tenniskhelo.com
+- Overview: Centralized digital ecosystem for racket sports across India. Manages tournament logistics, live match scoring over WebSockets, player rankings, and court booking.
+  - **Corporate Registration**: Operates officially under TENNISKHELO INNOVATION PRIVATE LIMITED, headquartered on Gopalpura Bypass in Jaipur.
+  - **Multi-Sport Expansion**: Evolved from local tennis management into a multi-sport ecosystem supporting Badminton, Pickleball, Table Tennis, and Squash.
+  - **Ecosystem Integration**: Connects players, parents, coaches, academies, and tournament organizers in a single digital network.
+  - **Tournament Logistics**: Handles end-to-end event logistics including player registrations, match scheduling, draw fixtures, and court allocation.
+  - **Flexible Competitive Formats**: Supports native knockout, round-robin, and league-cum-knockout competition structures.
+  - **Real-Time Match Tracking**: Features live WebSocket match scoring allowing organizers and spectators to follow real-time scores and league standings.
+  - **Player Analytics & Discovery**: Tracks individual participation history, accumulated points, and centralized rankings with court and coach booking marketplace.
+
+### RichestLife — Personal Finance & Energy Management (2024)
+- Company: Sunnylove Global Sdn Bhd / Tianyuan Culture (Penang, Malaysia & Singapore Hub)
+- Stack: Node.js, React, MongoDB, Redis, Audio Streaming, E-Commerce
+- URL: https://www.abhishektiwari.online/work#richestlife | Live: https://sg.richestlife.com
+- Overview: Comprehensive mind, body, and spirit energy management platform based on the 'Super Life Code' system for wealth, health, and career success.
+  - **The Super Life Code System**: Core teachings revolve around the Super Life Code (超級生命密碼) comprehensive energy management system.
+  - **Positive Energy Concept**: Teaches that wealth, health, talent, and luck are energy forms unlocked by generating positive energy and virtue.
+  - **Six Happy Life Experiments**: Categorizes practical teachings into 6 areas: Financial Wealth, Career Success, Health, Family Harmony, Love, and Spiritual Awakening.
+  - **Regional Hub & Leadership**: Operated by Sunnylove Global Sdn Bhd in Penang with regional hubs in Singapore, founded by Master Taiyang Shengde.
+  - **Free Media & Mobile App**: Offers downloadable e-books, Tian Yuan Walks the World mobile app, and Positive Energy Music streams.
+  - **Online Co-study & Broadcasts**: Hosts global weekly online co-study sessions, podcasts ('Bliss to Your Home'), and thematic interviews.
+  - **E-Commerce & Ticketing**: Features multi-currency store for physical books, digital audio materials, and seminar ticketing across MYR, CNY, USD.
+
+### IDMitra — Identity & Bulk ID Card Automation (2024)
+- Company: ABHIT INDUSTRIES (HOHE.IN) (Kartarpura Industrial Area, 22 Godam, Jaipur)
+- Stack: Laravel, OpenAI, OCR, MySQL, Android App, Bulk Printing
+- URL: https://www.abhishektiwari.online/work#idmitra | Live: https://idmitra.com
+- Overview: Automated platform designed to create, manage, and print professional ID cards in bulk for schools, colleges, and corporate enterprises.
+  - **Automated Bulk Processing**: Tailored for schools, colleges, and corporations to manage and generate hundreds of thousands of ID cards simultaneously.
+  - **Jaipur Headquarters**: Operated by ABHIT INDUSTRIES (HOHE.IN) based at First Floor, F-49, Kartarpura Industrial Area, 22 Godam, Jaipur.
+  - **Smart Workflow Automation**: Replaces manual ID card creation with automated OCR data extraction, photo matching, and print queue management.
+  - **Cross-Platform Access**: Available as a responsive web administrative platform and mobile application on the Google Play Store.
+  - **Data Privacy & Security**: Enforces strict data safety standards with no unauthorized data collection and audited operator approval trails.
+  - **Batch Printing & Templates**: Offers dynamic template design engines with custom QR codes, barcoding, and automated badge export.
+  - **Support Channel**: Direct support routing and enterprise business inquiries managed through info@idmitra.com.
+
+### SafeGent — Security Operations & Guard Rostering (2023)
+- Company: SafeGent Cyber Ops (Jaipur & Global Command)
+- Stack: React JS, Node.js, WebSockets, Bootstrap, HTML5, CSS3
+- URL: https://www.abhishektiwari.online/work#safegent | Live: https://safegent.com
+- Overview: AI-driven cybersecurity and physical security operations platform featuring live satellite tactical mapping, guard rostering, and incident alerts.
+  - **AI Cybersecurity & Threat Detection**: Advanced AI-driven solution designed to detect threats, automate security workflows, and protect digital infrastructure in real time.
+  - **Live Satellite Tactical Map**: Features interactive satellite geospatial mapping for live asset monitoring, perimeter zones, and field personnel tracking.
+  - **Guard Rostering Matrix**: Automates shift scheduling, guard availability matrix, on-duty status logs, and supervisor dispatch.
+  - **Real-Time Telemetry Overview**: Displays active threat logs, network anomalies, perimeter breach alerts, and 2.8s emergency response timers.
+  - **Incident Feed & Communications**: Includes live WebSocket channel messaging between field supervisors and security operations command units.
+  - **Asset Health & Operational Logs**: Tracks personnel count, asset health metrics, and historical incident logs across multiple physical sites.
+  - **Quote & Subscription Portal**: Integrated portal for enterprise subscription plans, service quoting, and security tier upgrades.
+
+### GHP Jaipur — Hospitality, Realty & Education Platform (2023)
+- Company: GHP Group (Established 1975) (Devi Marg, Bani Park, Jaipur & Mumbai)
+- Stack: Laravel, Tailwind CSS, MySQL, RERA Approved, Healthcare, Realty
+- URL: https://www.abhishektiwari.online/work#ghpjaipur | Live: https://ghpjaipur.com
+- Overview: Enterprise digital portal for GHP Group managing real estate developments, healthcare systems, luxury hospitality suites, and educational institutions.
+  - **Established Corporate Heritage (Est. 1975)**: GHP Group is a premier corporate developer operating across Realty, Hospitality, and Education with decades of history.
+  - **Dual-City Operations & HQ**: Primary Jaipur headquarters at D104 Golden Oak I, Devi Marg, Bani Park, with major operations split between Jaipur and Mumbai.
+  - **Major Residential Developments**: Includes iconic housing developments such as GHP Indralok, GHP Swaran, GHP Grandeur, GHP Legacy, and Alokik Residency Royale.
+  - **Eden Garden Township (Sikar Road)**: Notable residential township on Sikar Road (NH 11) featuring a 40ft Gothic entrance, 3,000 sq. yd. community temple, and luxury villas.
+  - **Educational & Hospitality Vertical**: Constructs and manages multiple schools, colleges, luxury suites, resorts, and fine dining restaurants.
+  - **Medical Management System**: Features healthcare portal with patient appointments, department directory, and live health telemetry monitoring.
+  - **RERA Compliance & Active CSR**: All major projects are RERA-approved. Partners with Smt. Durgadevi Sharma Charitable Trust for community welfare.
+
+## Frequently Asked Questions
+### Is Abhishek Tiwari available for freelance or full-time full stack developer roles?
+Yes, Abhishek Tiwari is available for full-time technical roles, milestone-based contracts, and monthly retainer web engineering builds remotely worldwide.
+
+### What tech stack does Abhishek Tiwari use for production web applications?
+Abhishek Tiwari builds modern UIs with React 19, TypeScript, and Tailwind CSS backed by Laravel (PHP) or Node.js/Express APIs, MySQL/PostgreSQL/MongoDB databases, Redis caching, WebSockets, and Vercel or VPS deployments.
+
+### Which production platforms has Abhishek Tiwari engineered?
+Selected production platforms include TennisKhelo (court booking and live WebSocket racket sports platform), RichestLife (Super Life Code energy management and multi-currency e-commerce platform), IDMitra (bulk ID card automation with OCR and OpenAI), SafeGent (AI cybersecurity and guard rostering platform), and GHP Jaipur (realty, hospitality, healthcare, and education portal).
+
+### Where is Abhishek Tiwari based?
+Abhishek Tiwari is based in Jaipur, Rajasthan, India, and collaborates remotely with startups, agencies, and product teams worldwide.
+
+## Technical Blog Archive
+- **TypeScript Clean Code Architecture for Enterprise Microservices** (2026-10-13): Structure enterprise TypeScript services with hexagonal architecture, strict domain modeling, explicit repositories, and clean separation of concerns. — https://www.abhishektiwari.online/blog/typescript-clean-code-architecture-enterprise

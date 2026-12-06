@@ -1,27 +1,44 @@
-# Abhishek Tiwari - Full Stack Developer
+# Abhishek Tiwari — Full Stack Developer
 
-> Senior Full Stack & AI Developer specializing in building high-performance web platforms, real-time engines, booking platforms, fintech dashboards, and identity systems with React, Node.js, Laravel, and AI integration.
+> Full stack developer with 3+ years of production experience building multi-tenant booking platforms, energy & portfolio management portals, bulk ID automation pipelines, real-time security operations consoles, and AI-integrated web applications with React 19, Laravel (PHP), Node.js, MySQL, Redis, and WebSockets.
 
-## About
+## Profile
 - **Name**: Abhishek Tiwari
-- **Role**: Full Stack & AI Software Engineer
+- **Role**: Full Stack Developer (3+ years production experience, 2023-03–Present)
+- **Location**: Jaipur, Rajasthan, India (Remote Worldwide)
+- **Availability**: Open to full stack roles & freelance builds (Remote Worldwide)
 - **Website**: https://www.abhishektiwari.online/
+- **Email**: abhishektiwari1540@gmail.com
 - **LinkedIn**: https://www.linkedin.com/in/abhishektiwarii-dev/
 - **GitHub**: https://github.com/abhishektiwari1540
-- **Email**: abhishektiwari1540@gmail.com
 
-## Technical Stack
-- **Frontend**: React 19, TypeScript, Next.js, Vite, Tailwind CSS, GSAP, Lenis Smooth Scroll
-- **Backend**: Node.js, Express, Laravel (PHP), Python, REST APIs, GraphQL, WebSockets
-- **Database**: PostgreSQL, Supabase, MongoDB, Redis, MySQL
-- **AI & Automation**: Gemini API, OpenAI Embeddings, ADK Agents, Vector Databases
-- **DevOps & Infrastructure**: Docker, Kubernetes, Vercel, GCP, CI/CD pipelines
+## Canonical Pages
+- [Home](https://www.abhishektiwari.online/): Overview, stats, stack, and featured systems
+- [Work](https://www.abhishektiwari.online/work): Production case studies (TennisKhelo, RichestLife, IDMitra, SafeGent, GHP Jaipur)
+- [Services](https://www.abhishektiwari.online/services): Full stack engineering services, work experience, and skill matrix
+- [About](https://www.abhishektiwari.online/about): Biography, engineering approach, experience timeline, and education
+- [Blog & Search](https://www.abhishektiwari.online/blog): Daily AI Champion technical articles and API-powered search
+- [Contact](https://www.abhishektiwari.online/contact): Direct email and social profiles
 
-## Key Featured Projects
-1. **TennisKhelo Platform**: Multi-tenant sports tournament management and real-time booking engine.
-2. **RichestLife Fintech Dashboard**: High-concurrency financial analytics and portfolio tracking dashboard.
-3. **ID Cards & Security Verification Engine**: High-throughput identity verification and badge generator system.
-4. **Career Digest**: Automated daily career intelligence digest powered by Supabase & Gemini AI.
+## Verified Technical Stack
+- **Frontend Development**: React.js, Inertia.js, Next.js (basics), JavaScript (ES6+), HTML5 & CSS3, Tailwind CSS, Responsive UI/UX
+- **Backend & Microservices**: Laravel (PHP), Node.js & Express, REST API Design, Eloquent ORM, MVC Architecture, Service-Repository Pattern
+- **Database & Performance**: MySQL, Database Design, Query Optimization, Redis Caching, Schema Indexing
+- **Auth, Security & Payments**: JWT & Sanctum Auth, Role-Based Access (RBAC), Razorpay Integration, Stripe Integration, Input Validation
+- **Real-Time & Background**: WebSockets, Queue Workers, Scheduled Cron Jobs, Background Processing Pipelines
+- **DevOps & Deployment**: Cloudflare, Hostinger VPS / Shared, SSH Deployment, Git Version Control, Uptime Monitoring
 
-## Contact
-Available for freelance projects, technical consulting, and full-time software engineering roles.
+## Featured Production Projects
+1. **TennisKhelo** (2025, Court Booking & Racket Sports Platform): Centralized digital ecosystem for racket sports across India. Manages tournament logistics, live match scoring over WebSockets, player rankings, and court booking. [Case Study](https://www.abhishektiwari.online/work#tenniskhelo) | [Live](https://tenniskhelo.com)
+2. **RichestLife** (2024, Personal Finance & Energy Management): Comprehensive mind, body, and spirit energy management platform based on the 'Super Life Code' system for wealth, health, and career success. [Case Study](https://www.abhishektiwari.online/work#richestlife) | [Live](https://sg.richestlife.com)
+3. **IDMitra** (2024, Identity & Bulk ID Card Automation): Automated platform designed to create, manage, and print professional ID cards in bulk for schools, colleges, and corporate enterprises. [Case Study](https://www.abhishektiwari.online/work#idmitra) | [Live](https://idmitra.com)
+4. **SafeGent** (2023, Security Operations & Guard Rostering): AI-driven cybersecurity and physical security operations platform featuring live satellite tactical mapping, guard rostering, and incident alerts. [Case Study](https://www.abhishektiwari.online/work#safegent) | [Live](https://safegent.com)
+5. **GHP Jaipur** (2023, Hospitality, Realty & Education Platform): Enterprise digital portal for GHP Group managing real estate developments, healthcare systems, luxury hospitality suites, and educational institutions. [Case Study](https://www.abhishektiwari.online/work#ghpjaipur) | [Live](https://ghpjaipur.com)
+
+## Public Search & Discovery APIs
+- [Full AI Context](https://www.abhishektiwari.online/llms-full.txt): Complete markdown profile, project details, services, FAQs, and articles
+- [OpenAPI Schema](https://www.abhishektiwari.online/openapi.json): OpenAPI 3.1 specification for public portfolio endpoints
+- [Search & Suggestions API](https://www.abhishektiwari.online/api/search?q=): Public search endpoint returning ranked matches, summaries, and query suggestions
+- [Profile JSON API](https://www.abhishektiwari.online/api/profile): Canonical JSON profile and services
+- [Projects JSON API](https://www.abhishektiwari.online/api/projects): Filterable project catalog
+- [Blogs JSON API](https://www.abhishektiwari.online/api/blogs): Synced Career Digest articles

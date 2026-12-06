@@ -7,10 +7,11 @@ import { okDecorative } from "./motion";
 
 const NAV = [
   { to: "/", label: "Home", hash: null },
-  { to: "/", label: "Work", hash: "work" },
+  { to: "/work", label: "Work", hash: null },
+  { to: "/services", label: "Services", hash: null },
   { to: "/about", label: "About", hash: null },
-  { to: "/", label: "Contact", hash: "contact" },
   { to: "/blog", label: "Blog", hash: null },
+  { to: "/contact", label: "Contact", hash: null },
 ];
 
 function ThemeToggle() {
@@ -316,8 +317,7 @@ function TalkBadge() {
   return (
     <Link
       ref={ref}
-      to="/"
-      hash="contact"
+      to="/contact"
       data-cursor="link"
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
@@ -338,17 +338,10 @@ function TalkBadge() {
 
 function NavLink({ item, pathname, currentHash }) {
   const homeActive = pathname === "/" && !currentHash;
-  const aboutActive = pathname === "/about";
-  const workActive = currentHash === "work";
-  const contactActive = currentHash === "contact";
-  const blogActive = currentHash === "blog" || pathname === "/blog";
   const active =
     (item.to === "/" && homeActive && !item.hash) ||
-    (item.to === "/about" && aboutActive) ||
-    (item.hash === "work" && workActive) ||
-    (item.hash === "contact" && contactActive) ||
-    (item.hash === "blog" && blogActive) ||
-    (item.to === "/blog" && blogActive);
+    (item.to !== "/" &&
+      (pathname === item.to || pathname.startsWith(`${item.to}/`)));
   const ref = useMagnetic(0.28);
   const underline = useRef(null);
   const lenisRef = useRef(null);

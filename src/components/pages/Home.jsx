@@ -10,71 +10,13 @@ import { useMagnetic } from "@/components/site/useMagnetic";
 import { getLenis } from "@/components/site/SmoothScroll";
 import { MOTION, okDecorative } from "@/components/site/motion";
 import { PROJECTS } from "@/components/site/data";
+import { FACTS, PROFILE, SERVICES } from "@/data/portfolio";
 import { useProjectModal } from "@/components/site/ProjectModalContext";
 import { ChampionBlogSection } from "@/components/site/ChampionBlogSection";
 
-const FACTS = [
-  { value: "3+", label: "Years shipping production code" },
-  { value: "5", label: "Platforms designed and built" },
-  { value: "4", label: "Companies, agency and in-house" },
-  { value: "2", label: "Countries served" },
-];
-
-const SERVICES = [
-  {
-    title: "Full Stack Web & Mobile Apps",
-    track: "Build",
-    body: "Custom React 19 & Inertia.js web applications backed by Laravel or Node.js microservices. Built with clean architecture, responsive UI/UX, and cloud deployment pipelines.",
-    span: "md:col-span-7",
-    tech: ["React 19", "Laravel", "Node.js", "Inertia.js"]
-  },
-  {
-    title: "RESTful APIs & Microservices",
-    track: "Architect",
-    body: "Scalable API design with Eloquent ORM, JWT/Sanctum authentication, role-based access control (RBAC), input validation, and strict versioning.",
-    span: "md:col-span-5",
-    tech: ["Laravel", "Node.js", "JWT", "Sanctum"]
-  },
-  {
-    title: "Real-Time & WebSocket Engines",
-    track: "Build",
-    body: "Live WebSocket messaging, real-time match/court updates, presence indicators, background task queues, and instant notification pipelines.",
-    span: "md:col-span-5",
-    tech: ["WebSockets", "Queue Workers", "Node.js"]
-  },
-  {
-    title: "Payment Gateway Integrations",
-    track: "Automate",
-    body: "Seamless integration of Razorpay and Stripe payment flows, automated invoice generation, webhooks, multi-currency transactions, and security audits.",
-    span: "md:col-span-7",
-    tech: ["Razorpay", "Stripe", "Webhooks"]
-  },
-  {
-    title: "Admin Dashboards & CMS Panels",
-    track: "Build",
-    body: "High-performance administrative panels with complex data tables, bulk processing tools, role management, and real-time analytics reporting.",
-    span: "md:col-span-6",
-    tech: ["React", "MySQL", "Tailwind CSS"]
-  },
-  {
-    title: "Database Architecture & Query Surgery",
-    track: "Architect",
-    body: "Schema design, indexing strategies, query surgery, Redis caching, and database performance tuning for high-throughput MySQL applications.",
-    span: "md:col-span-6",
-    tech: ["MySQL", "Redis", "Indexing"]
-  },
-  {
-    title: "DevOps, SSH & Cloud Deployment",
-    track: "Automate",
-    body: "SSH server configuration, Hostinger VPS & shared hosting deployment, Cloudflare CDN integration, Git version control, and 24/7 uptime monitoring.",
-    span: "md:col-span-12",
-    tech: ["Hostinger VPS", "SSH", "Cloudflare", "Git"]
-  }
-];
-
 const FILTERS = ["All", "Architect", "Build", "Automate"];
 const CONTACT_HEADLINE = "Let's build something.";
-const CONTACT_EMAIL = "abhishektiwari1540@gmail.com";
+const CONTACT_EMAIL = PROFILE.email;
 
 export function smoothScrollToHash(hash) {
   if (!hash) {

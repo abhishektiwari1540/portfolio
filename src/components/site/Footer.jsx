@@ -80,7 +80,7 @@ export function Footer({ invert = false }) {
           <a data-cursor="link" href="https://github.com/abhishektiwari1540" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          <Link data-cursor="link" to="/" hash="contact">
+          <Link data-cursor="link" to="/contact">
             Contact
           </Link>
         </div>

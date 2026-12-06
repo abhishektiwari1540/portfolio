@@ -1,0 +1,132 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Abhishek Tiwari Portfolio & Search API",
+    "version": "1.0.0",
+    "description": "Public read-only API exposing verified profile facts, production case studies, services, synced technical articles, and ranked search suggestions for AI search engines and visitors."
+  },
+  "servers": [
+    {
+      "url": "https://www.abhishektiwari.online"
+    }
+  ],
+  "paths": {
+    "/api/profile": {
+      "get": {
+        "summary": "Get canonical developer profile, experience, skills, and discovery URLs",
+        "responses": {
+          "200": {
+            "description": "Canonical profile JSON payload"
+          }
+        }
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "summary": "List or filter verified production projects",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching projects list or single project"
+          },
+          "404": {
+            "description": "Project id not found"
+          }
+        }
+      }
+    },
+    "/api/blogs": {
+      "get": {
+        "summary": "List synced Career Digest technical articles or fetch by slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "champion",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Synced blog list or single article"
+          },
+          "404": {
+            "description": "Article slug not found"
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "summary": "Search across projects, services, skills, experience, FAQs, and blogs with AI summary and suggested follow-up queries",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "project",
+                "service",
+                "experience",
+                "skill",
+                "faq",
+                "blog"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked results, factual summary, and query suggestions"
+          }
+        }
+      }
+    }
+  }
+}

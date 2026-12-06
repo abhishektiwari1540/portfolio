@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useRef } from "react";
+import { Link } from "@tanstack/react-router";
 import { gsap, registerGsap } from "@/lib/gsap";
 import { useSplitReveal } from "@/components/site/useSplitReveal";
 import { Footer } from "@/components/site/Footer";
+import {
+  KEY_DELIVERABLES,
+  TECH_CATEGORIES,
+  WORK_EXPERIENCE,
+} from "@/data/portfolio";
 import aboutPortraitSrc from "@/assets/about-portrait.jpg";
 import fallbackPortraitSrc from "@/assets/portrait.jpg";
 import cinematicVideoSrc from "@/assets/Cinematic_Portrait_Video_Generation.mp4";
@@ -31,88 +37,6 @@ const APPROACH = [
   },
 ];
 
-const WORK_EXPERIENCE = [
-  {
-    company: "GoScopify",
-    location: "Murlipura Scheme, Jaipur",
-    period: "May 2025 – Present",
-    role: "Full Stack Developer",
-    stack: "Laravel · React · Node.js · WebSockets",
-    bullets: [
-      "Developed file upload systems, media handling modules, and real-time notification features for a digital media platform.",
-      "Built Node.js microservices for real-time features using WebSockets, background task queues, and API processing pipelines.",
-      "Designed interactive, mobile-responsive UIs using React.js and Inertia.js with seamless Laravel backend integration.",
-      "Implemented service–repository design patterns, robust validation, centralized error handling, and MVC best practices.",
-      "Managed deployment on cloud hosting environments with SSH, environment configuration, and uptime monitoring.",
-    ],
-  },
-  {
-    company: "Owebest Technology",
-    location: "Malviya Nagar, Jaipur",
-    period: "Apr 2024 – May 2025",
-    role: "Backend Developer",
-    stack: "Laravel · REST APIs · Razorpay/Stripe · Redis",
-    bullets: [
-      "Architected and built RESTful APIs, CRUD modules, and role-based authentication systems (RBAC) using Laravel, Eloquent ORM, and MySQL.",
-      "Integrated payment gateways (Razorpay, Stripe) and multiple third-party APIs; implemented secure JWT/Sanctum authentication flows.",
-      "Improved application performance via query optimization, caching strategies (Redis), queue workers, and scheduled cron jobs.",
-      "Established robust exception handling, logging, and clean code practices; managed API versioning and staging/production deployments.",
-      "Delivered admin dashboards and CMS-style panel functionality for client web platforms across multiple industries.",
-    ],
-  },
-  {
-    company: "Web Genesis",
-    location: "Vivek Vihar Mansarovar, Jaipur",
-    period: "Mar 2023 – Apr 2024",
-    role: "Junior Web Developer",
-    stack: "PHP · Laravel · MySQL · Frontend UI",
-    bullets: [
-      "Built dynamic web modules using PHP, Laravel, and MySQL; integrated REST APIs for data exchange with external services.",
-      "Developed responsive, mobile-friendly UIs with HTML5, CSS3, JavaScript (ES6+), and reusable component architecture.",
-      "Implemented CRUD operations, form validations, basic authentication flows, and SEO-friendly page structures.",
-      "Optimized database queries, improved page load speeds, and ensured smooth backend–frontend communication.",
-    ],
-  },
-];
-
-const TECH_CATEGORIES = [
-  {
-    title: "Frontend Development",
-    skills: ["React.js", "Inertia.js", "Next.js (basics)", "JavaScript (ES6+)", "HTML5 & CSS3", "Tailwind CSS", "Responsive UI/UX"],
-  },
-  {
-    title: "Backend & Microservices",
-    skills: ["Laravel (PHP)", "Node.js & Express", "REST API Design", "Eloquent ORM", "MVC Architecture", "Service-Repository Pattern"],
-  },
-  {
-    title: "Database & Performance",
-    skills: ["MySQL", "Database Design", "Query Optimization", "Redis Caching", "Schema Indexing"],
-  },
-  {
-    title: "Auth, Security & Payments",
-    skills: ["JWT & Sanctum Auth", "Role-Based Access (RBAC)", "Razorpay Integration", "Stripe Integration", "Input Validation"],
-  },
-  {
-    title: "Real-Time & Background",
-    skills: ["WebSockets", "Queue Workers", "Scheduled Cron Jobs", "Background Processing Pipelines"],
-  },
-  {
-    title: "DevOps & Deployment",
-    skills: ["Cloudflare", "Hostinger VPS / Shared", "SSH Deployment", "Git Version Control", "Uptime Monitoring"],
-  },
-];
-
-const KEY_DELIVERABLES = [
-  "Corporate Websites & Landing Pages",
-  "Payment Gateway Integrations (Razorpay/Stripe)",
-  "Admin Dashboards & CMS Panels",
-  "Mobile-Responsive Web Apps (PWA-Ready)",
-  "RESTful APIs & Node.js Microservices",
-  "Campaign Microsites & SEO Pages",
-  "Real-Time / OTT-Style Media Platforms",
-  "Deployment, Maintenance & Support Docs",
-];
-
 function Bio() {
   const ref = useSplitReveal({ by: "words", stagger: 0.015 });
   const sectionRef = useRef(null);
@@ -122,7 +46,10 @@ function Bio() {
   const captionRightRef = useRef(null);
   const mobileFigureRef = useRef(null);
 
-  const leftPortrait = useMemo(() => fallbackPortraitSrc, []);
+  const leftPortrait = useMemo(
+    () => aboutPortraitSrc || fallbackPortraitSrc,
+    [],
+  );
   const rightPortrait = useMemo(() => fallbackPortraitSrc, []);
 
   useEffect(() => {
@@ -217,7 +144,7 @@ function Bio() {
         </div>
 
         <p ref={ref} data-skew className="text-[clamp(1.1rem,2vw,1.6rem)] leading-[1.4] text-foreground/90 font-sans">
-          Results-driven Full Stack Web & App Developer with 2.3+ years of hands-on experience building scalable web platforms, RESTful APIs, admin dashboards, and real-time applications. Proficient in <strong className="text-foreground font-semibold">Laravel, React.js, Node.js, and MySQL</strong>, with deep expertise in payment gateway integrations (Razorpay/Stripe), JWT/Sanctum authentication, WebSockets, and SSH cloud deployments.
+          Results-driven Full Stack Web &amp; App Developer with 3+ years of hands-on experience building scalable web platforms, RESTful APIs, admin dashboards, and real-time applications. Proficient in <strong className="text-foreground font-semibold">Laravel, React.js, Node.js, and MySQL</strong>, with deep expertise in payment gateway integrations (Razorpay/Stripe), JWT/Sanctum authentication, WebSockets, and SSH cloud deployments.
         </p>
 
         {/* Skill Pills */}
@@ -235,7 +162,7 @@ function Bio() {
         {/* Stats Grid */}
         <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border/50">
           <div className="p-4 rounded-xl border border-border/40 bg-card/40 backdrop-blur-sm">
-            <div className="display text-3xl md:text-4xl text-foreground">2.3+</div>
+            <div className="display text-3xl md:text-4xl text-foreground">3+</div>
             <div className="font-mono-alt mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Years Engineering Code
             </div>
@@ -337,7 +264,7 @@ function ExperienceTimeline() {
             </h2>
           </div>
           <p className="font-mono-alt text-xs uppercase tracking-[0.2em] text-muted-foreground max-w-xs">
-            2.3+ years building production applications across startups & agencies
+            3+ years building production applications across startups &amp; agencies
           </p>
         </div>
 
@@ -586,12 +513,12 @@ function EducationAndDeliverables() {
             Open to milestone-based or monthly retainer contracts. India-based (Remote/Hybrid) with flexible availability for international meeting overlaps.
           </p>
         </div>
-        <a
-          href="/contact"
+        <Link
+          to="/contact"
           className="shrink-0 rounded-full bg-accent px-6 py-3 font-mono-alt text-xs uppercase tracking-widest text-accent-foreground transition-transform hover:scale-105"
         >
           Hire Abhishek →
-        </a>
+        </Link>
       </div>
     </section>
   );

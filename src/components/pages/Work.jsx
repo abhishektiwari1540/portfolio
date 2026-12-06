@@ -117,7 +117,7 @@ export function Work() {
       <section className="flex min-h-[50vh] md:min-h-[70vh] items-end px-6 pb-12 pt-32 md:px-10 md:pb-16 md:pt-40">
         <div>
           <p className="font-mono-alt mb-4 md:mb-6 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-            [{PROJECTS.length}] projects — 2022 to now
+            [{PROJECTS.length}] projects — 2023 to now
           </p>
           <h1 ref={header} className="display text-[clamp(2.8rem,12vw,13rem)] leading-[0.9]">
             Selected work

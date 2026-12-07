@@ -5,6 +5,7 @@ import { fetchSyncedBlogs } from "@/lib/blogSync";
 import { searchPortfolio } from "@/lib/search";
 import { FALLBACK_BLOGS } from "@/data/portfolio";
 import { Footer } from "@/components/site/Footer";
+import { trackPortfolioEvent } from "@/lib/trackEvent";
 
 const DEFAULT_FILTER_TAGS = [
   "All",
@@ -83,6 +84,11 @@ export function Blog() {
           const data = await res.json();
           if (!cancelled && data && Array.isArray(data.results)) {
             setApiSearch(data);
+            if (trimmed.length >= 2) {
+              trackPortfolioEvent("api_search_query", trimmed.slice(0, 80), {
+                resultCount: data.results.length,
+              });
+            }
             return;
           }
         }

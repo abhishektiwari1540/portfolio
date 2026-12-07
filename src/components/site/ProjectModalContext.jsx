@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import { ProjectModal } from "./ProjectModal";
 import { useScrollLock } from "./useScrollLock";
+import { trackPortfolioEvent } from "@/lib/trackEvent";
 
 const ProjectModalCtx = createContext(null);
 
@@ -12,6 +13,10 @@ export function ProjectModalProvider({ children }) {
 
   const openProjectModal = (project) => {
     setActiveProject(project);
+    trackPortfolioEvent(
+      "project_modal_open",
+      project?.id || project?.name || "project",
+    );
   };
 
   const closeProjectModal = () => {

@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
 import { RouteSeoSync } from "@/components/site/RouteSeoSync";
+import { VisitorTracker } from "@/components/site/VisitorTracker";
 
 function NotFoundComponent() {
   return (
@@ -42,6 +43,7 @@ function RootComponent() {
     <>
       <HeadContent />
       <RouteSeoSync />
+      <VisitorTracker />
       <SiteShell>
         <Outlet />
       </SiteShell>

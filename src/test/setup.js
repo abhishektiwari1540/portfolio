@@ -105,13 +105,15 @@ if (typeof window !== "undefined") {
 }
 
 afterEach(() => {
-  cleanup();
   vi.restoreAllMocks();
-  document.head
-    .querySelectorAll('script[src*="vercel"], script[data-sdkn]')
-    .forEach((s) => {
-      s.remove();
-    });
+  if (typeof document !== "undefined") {
+    cleanup();
+    document.head
+      .querySelectorAll('script[src*="vercel"], script[data-sdkn]')
+      .forEach((s) => {
+        s.remove();
+      });
+  }
   if (typeof window !== "undefined") {
     localStorage.clear();
     sessionStorage.clear();

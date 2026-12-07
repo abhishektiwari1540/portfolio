@@ -261,6 +261,31 @@ export function buildRouteSeo(pathname, overrides = {}) {
     });
   }
 
+  const robotsDirective =
+    overrides.robots ||
+    (clean.startsWith("/admin")
+      ? "noindex, nofollow, noarchive"
+      : "index, follow");
+
+  if (clean.startsWith("/admin")) {
+    return {
+      title: `Admin Command Center — ${PROFILE.name}`,
+      description: `Private site analytics and telemetry command center for ${PROFILE.name}.`,
+      canonical: `${SITE_URL}/admin`,
+      robots: robotsDirective,
+      meta: [
+        { title: `Admin Command Center — ${PROFILE.name}` },
+        { name: "robots", content: robotsDirective },
+        {
+          name: "description",
+          content: `Private site analytics and telemetry command center for ${PROFILE.name}.`,
+        },
+      ],
+      links: [{ rel: "canonical", href: `${SITE_URL}/admin` }],
+      jsonLd: [],
+    };
+  }
+
   const headTags = buildHeadTags({
     title,
     description,
@@ -273,6 +298,7 @@ export function buildRouteSeo(pathname, overrides = {}) {
     title,
     description,
     canonical,
+    robots: robotsDirective,
     ...headTags,
     jsonLd,
   };

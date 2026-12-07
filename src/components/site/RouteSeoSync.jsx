@@ -19,6 +19,7 @@ export function applySeoToDocument(seo) {
   };
 
   setMeta("name", "description", seo.description);
+  setMeta("name", "robots", seo.robots || "index, follow");
   setMeta("property", "og:url", seo.canonical);
   setMeta("property", "og:title", seo.title);
   setMeta("property", "og:description", seo.description);

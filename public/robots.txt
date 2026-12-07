@@ -1,29 +1,47 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/admin/
 
 Sitemap: https://www.abhishektiwari.online/sitemap.xml
 # LLMs: https://www.abhishektiwari.online/llms.txt

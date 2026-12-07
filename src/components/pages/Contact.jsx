@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, registerGsap } from "@/lib/gsap";
 import { Footer } from "@/components/site/Footer";
 import { useMagnetic } from "@/components/site/useMagnetic";
+import { trackPortfolioEvent } from "@/lib/trackEvent";
 
 const HEADLINE = "Let's build something.";
 const EMAIL = "abhishektiwari1540@gmail.com";
@@ -14,8 +15,14 @@ function Social({ label, href }) {
     const el = box.current;
     const ic = icon.current;
     if (!el || !ic) return;
-    const xTo = gsap.quickTo(ic, "x", { duration: 0.75, ease: "elastic.out(1, 0.35)" });
-    const yTo = gsap.quickTo(ic, "y", { duration: 0.75, ease: "elastic.out(1, 0.35)" });
+    const xTo = gsap.quickTo(ic, "x", {
+      duration: 0.75,
+      ease: "elastic.out(1, 0.35)",
+    });
+    const yTo = gsap.quickTo(ic, "y", {
+      duration: 0.75,
+      ease: "elastic.out(1, 0.35)",
+    });
     const move = (e) => {
       const r = el.getBoundingClientRect();
       xTo((e.clientX - (r.left + r.width / 2)) * 0.75);
@@ -40,9 +47,15 @@ function Social({ label, href }) {
       target="_blank"
       rel="noreferrer"
       data-cursor="link"
+      onClick={() =>
+        trackPortfolioEvent("social_outbound_click", label, { href })
+      }
       className="flex h-28 w-28 md:h-56 md:w-56 items-center justify-center rounded-full border border-border transition-colors hover:border-accent hover:text-accent"
     >
-      <span ref={icon} className="font-mono-alt text-xs md:text-sm uppercase tracking-[0.25em]">
+      <span
+        ref={icon}
+        className="font-mono-alt text-xs md:text-sm uppercase tracking-[0.25em]"
+      >
         {label}
       </span>
     </a>
@@ -61,7 +74,12 @@ export function Contact() {
     if (!el) return;
 
     const chars = gsap.utils.toArray("[data-hchar]", el);
-    gsap.from(chars, { yPercent: 120, duration: 1.1, ease: "expo.out", stagger: 0.025 });
+    gsap.from(chars, {
+      yPercent: 120,
+      duration: 1.1,
+      ease: "expo.out",
+      stagger: 0.025,
+    });
 
     const move = (e) => {
       chars.forEach((c) => {
@@ -104,12 +122,16 @@ export function Contact() {
       navigator.clipboard.writeText(EMAIL);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+      trackPortfolioEvent("contact_email_copy", EMAIL);
     }
   };
 
   return (
     <main>
-      <section ref={hero} className="flex min-h-screen flex-col justify-center gap-16 px-6 pt-32 md:px-10">
+      <section
+        ref={hero}
+        className="flex min-h-screen flex-col justify-center gap-16 px-6 pt-32 md:px-10"
+      >
         <h1 className="display flex flex-wrap text-[clamp(3rem,12.5vw,13rem)]">
           {HEADLINE.split("").map((ch, i) => (
             <span key={i} className="mask-line">
@@ -128,6 +150,7 @@ export function Contact() {
             ref={mail}
             href={`mailto:${EMAIL}`}
             onPointerEnter={wave}
+            onClick={() => trackPortfolioEvent("contact_email_click", EMAIL)}
             data-cursor="link"
             className="flex flex-wrap justify-center text-[clamp(1.1rem,4.4vw,3.4rem)] font-medium tracking-tight transition-colors hover:text-accent"
           >
@@ -152,7 +175,10 @@ export function Contact() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-8 pb-16">
-          <Social label="LinkedIn" href="https://www.linkedin.com/in/abhishektiwarii-dev/" />
+          <Social
+            label="LinkedIn"
+            href="https://www.linkedin.com/in/abhishektiwarii-dev/"
+          />
           <Social label="GitHub" href="https://github.com/abhishektiwari1540" />
         </div>
       </section>

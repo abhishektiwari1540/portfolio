@@ -28,6 +28,9 @@ export function SiteShell({ children }) {
       !isAdminRoute && mounted && loading ? "hidden" : "";
   }, [isAdminRoute, mounted, loading]);
 
+
+
+
   const done = useCallback(() => {
     sessionStorage.setItem("at-intro", "done");
     setLoading(false);
